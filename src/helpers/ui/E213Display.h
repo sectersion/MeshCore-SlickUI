@@ -19,7 +19,11 @@ class E213Display : public DisplayDriver {
   uint16_t _color;
 
 public:
+#ifdef UI_PORTRAIT
+  E213Display(RefCountedDigitalPin* periph_power = NULL) : DisplayDriver(122, 250), _periph_power(periph_power) {}
+#else
   E213Display(RefCountedDigitalPin* periph_power = NULL) : DisplayDriver(250, 122), _periph_power(periph_power) {}
+#endif
   ~E213Display(){
     if(display!=NULL) {
       delete display;
