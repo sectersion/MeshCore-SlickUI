@@ -57,8 +57,13 @@ bool E213Display::begin() {
     display = detectEInk();
   }
   display->begin();
+#ifdef UI_PORTRAIT
+  // Vertical: 122 wide, 250 tall
+  display->portrait();
+#else
   // Set to landscape mode rotated 180 degrees
   display->setRotation(3);
+#endif
 
   _init = true;
   _isOn = true;
