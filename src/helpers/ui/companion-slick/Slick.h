@@ -198,6 +198,37 @@ inline void powerGlyph(DisplayDriver& d, int cx, int cy, int r) {
   rrect(d, cx - 3, cy - r - 8, 6, r + 10, 3);
 }
 
+// secondary numerals, 13x24
+inline int numWidthSm(const char* s) {
+  int w = 0;
+  for (const char* p = s; *p; p++) {
+    if (*p >= '0' && *p <= '9') w += SLICK_DIGIT_SM_W + 2;
+    else if (*p == ':') w += 8;
+    else if (*p == '-') w += 13;
+    else w += 4;
+  }
+  return w > 2 ? w - 2 : 0;
+}
+
+inline void numberSm(DisplayDriver& d, int x, int y, const char* s) {
+  int cx = x;
+  for (const char* p = s; *p; p++) {
+    if (*p >= '0' && *p <= '9') {
+      d.drawXbm(cx, y, slick_digits_sm[*p - '0'], SLICK_DIGIT_SM_W, SLICK_DIGIT_SM_H);
+      cx += SLICK_DIGIT_SM_W + 2;
+    } else if (*p == ':') {
+      d.fillRect(cx + 1, y + 6, 3, 3);
+      d.fillRect(cx + 1, y + 15, 3, 3);
+      cx += 8;
+    } else if (*p == '-') {
+      d.fillRect(cx, y + 11, 11, 3);
+      cx += 13;
+    } else {
+      cx += 4;
+    }
+  }
+}
+
 // copy at most max_chars characters of src into dst (null terminated)
 inline void clip(char* dst, size_t size, const char* src, int max_chars) {
   int n = 0;

@@ -311,8 +311,8 @@ class HomeScreen : public UIScreen {
     text(d, M, 12, "LAST RX");
     int rssi = (int)radio_driver.getLastRSSI();
     snprintf(buf, sizeof(buf), "%d", rssi);
-    number(d, M, 22, buf);
-    text(d, M, 62, "dBm");
+    numberSm(d, M, 24, buf);
+    text(d, M, 52, "dBm");
 
     snprintf(buf, sizeof(buf), "SNR %.1f", radio_driver.getLastSNR());
     textR(d, W - M, 24, buf);
